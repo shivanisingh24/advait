@@ -24,7 +24,7 @@ public class AboutController {
 
     @GetMapping("/index")
     public String indexView(HttpServletRequest request, Model model) {
-        logger.info("This is an info log message : path - {}", request.getContextPath());
+        logger.info("About page visited, context path = {}", request.getContextPath());
         model.addAttribute("contextPath", request.getContextPath());
         return "about/about";
     }

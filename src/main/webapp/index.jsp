@@ -14,7 +14,9 @@
         <meta name="author" content="TemplateMo">
         <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap" rel="stylesheet">
         <link rel="icon" href="resource/images/ADVAIT FINANCE LOGO 3.png" type="image/png">
-        <title>ADVAIT CAPITAL</title>
+        <title>ADVAIT CAPITAL | Investments and Trading</title>
+        <meta name="description" content="Equity, options and futures trading, mutual funds and SIP, and stock market training.">
+        <meta name="robots" content="index, follow">
         <!-- Bootstrap core CSS -->
         <link href="resource/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
 
@@ -126,8 +128,9 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="section-heading">
-                            <h2>Our <em>Horizon</em></h2>
-                            <span>Advait Capital and Investments can teach you how to invest so that you can be financially comfortable in the future.</span>
+                            <h2>Our <em>Horizon</em> and Approach</h2>
+                            <span>Advait Capital and Investments can teach you how to invest so that you can be financially comfortable in the future.
+                                We start from your goals and your appetite for risk, and we explain every step.</span>
                         </div>
                     </div>
                     <div class="col-md-4">
@@ -135,9 +138,14 @@
                             <img src="resource/images/TradeInvest.jpeg" alt="">
                             <div class="down-content">
                                 <h4>Trade and Invest</h4>
-                                <p>Equity Trading, Options Trading, Futures Trading, Futures and Options Solution, 
-                                    IPO, Demat Account, stock market training, and many more options.You can rely on our
-                                    specialized services to meet all of your unique requirements.</p>
+                                <p>Equity, options and futures trading, IPOs and Demat accounts, backed by
+                                    stock market training for every level.</p>
+                                <ul>
+                                    <li>Guided Demat account opening</li>
+                                    <li>Weekly market outlook</li>
+                                    <li>Risk-first position sizing</li>
+                                    <li>One-to-one training sessions</li>
+                                </ul>
                             </div>
                         </div>
                     </div>
@@ -259,14 +267,14 @@
             </div>
         </div>
 
-        <script language = "text/Javascript">
-            cleared[0] = cleared[1] = cleared[2] = 0; //set a cleared flag for each field
-            function clearField(t) {                   //declaring the array outside of the
-                if (!cleared[t.id]) {                      // function makes it static and global
-                    cleared[t.id] = 1;  // you could use true and false, but that's more typing
-                    t.value = '';         // with more chance of typos
-                    t.style.color = '#fff';
-                }
+        <script>
+            // Clears a field the first time it is focused.
+            const cleared = new Set();
+            function clearField(field) {
+                if (cleared.has(field.id)) return;
+                cleared.add(field.id);
+                field.value = '';
+                field.style.color = '#fff';
             }
         </script>
 

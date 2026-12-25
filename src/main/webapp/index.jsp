@@ -14,7 +14,7 @@
         <meta name="author" content="TemplateMo">
         <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap" rel="stylesheet">
         <link rel="icon" href="resource/images/ADVAIT FINANCE LOGO 3.png" type="image/png">
-        <title>ADVAIT CAPITAL</title>
+        <title>ADVAIT CAPITAL - Stock Market Training</title>
         <!-- Bootstrap core CSS -->
         <link href="resource/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
 
@@ -126,19 +126,8 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="section-heading">
-                            <h2>Our <em>Horizon</em></h2>
-                            <span>Advait Capital and Investments can teach you how to invest so that you can be financially comfortable in the future.</span>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="service-item">
-                            <img src="resource/images/TradeInvest.jpeg" alt="">
-                            <div class="down-content">
-                                <h4>Trade and Invest</h4>
-                                <p>Equity Trading, Options Trading, Futures Trading, Futures and Options Solution, 
-                                    IPO, Demat Account, stock market training, and many more options.You can rely on our
-                                    specialized services to meet all of your unique requirements.</p>
-                            </div>
+                            <h2>Our <em>Vision</em></h2>
+                            <span>Teaching people to invest with confidence.</span>
                         </div>
                     </div>
                     <div class="col-md-4">
@@ -258,17 +247,6 @@
                 </div>
             </div>
         </div>
-
-        <script language = "text/Javascript">
-            cleared[0] = cleared[1] = cleared[2] = 0; //set a cleared flag for each field
-            function clearField(t) {                   //declaring the array outside of the
-                if (!cleared[t.id]) {                      // function makes it static and global
-                    cleared[t.id] = 1;  // you could use true and false, but that's more typing
-                    t.value = '';         // with more chance of typos
-                    t.style.color = '#fff';
-                }
-            }
-        </script>
 
     </body>
 </html>

@@ -5,8 +5,11 @@
 package com.advait.contactus;
 
 import com.advait.model.RequestCallbackFormBean;
+import java.time.Instant;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.UUID;
 import javax.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -27,6 +30,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class ContactUsController {
     
     private static final Logger logger = LoggerFactory.getLogger(ContactUsController.class);
+    private static final Logger audit = LoggerFactory.getLogger("AUDIT");
     
     @Autowired
     private ContactUsDao dao;
@@ -39,16 +43,18 @@ public class ContactUsController {
     }
     
     @PostMapping("/submitRequestCallbackDetails")
-    public String submitRequestCallbackDetails(HttpServletRequest request ,@ModelAttribute RequestCallbackFormBean fromBean){
-        logger.info("submitContactDetails  -- {}",fromBean.toString());
-        logger.info("submitContactDetails  request : name -- {}",request.getParameter("name"));
-        Map<String, Object> params = new HashMap<>();
+    public String submitRequestCallbackDetails(HttpServletRequest request, @ModelAttribute RequestCallbackFormBean fromBean){
+        String requestId = UUID.randomUUID().toString();
+        audit.info("requestId={} received at {} from ip={}", requestId, Instant.now(), request.getRemoteAddr());
+        Map<String, Object> params = new LinkedHashMap<>();
+        params.put("REQUEST_ID", requestId);
         params.put("FULL_NAME", fromBean.getName());
         params.put("EMAIL", fromBean.getEmail());
         params.put("SUBJECT", fromBean.getSubject());
         params.put("MESSAGE", fromBean.getMessage());
+        params.put("CREATED_AT", Instant.now().toString());
         int ins=dao.insertUser(params);
-        logger.info("ins - {}",ins);
-        return "contactUs/contactUs";
+        audit.info("requestId={} inserted={}", requestId, ins);
+        return "redirect:/contact-us/index?sent=" + (ins > 0);
     }
 }
